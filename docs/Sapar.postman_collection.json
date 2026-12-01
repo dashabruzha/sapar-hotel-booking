@@ -1,0 +1,200 @@
+{
+  "info": {
+    "name": "Sapar API | Бружа Дарья ИИ-402",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "hotelId",
+      "value": "650000000000000000000001"
+    },
+    {
+      "key": "bookingId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/health"
+      }
+    },
+    {
+      "name": "Регистрация",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/api/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Дарья\",\n  \"email\": \"new-daria@example.com\",\n  \"password\": \"Example402!\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Вход гостя",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"daria@example.com\",\n  \"password\": \"Daria402!\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Вход администратора",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@sapar.local\",\n  \"password\": \"SaparAdmin402!\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Отели и пагинация",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/api/hotels?sort=price_asc&page=1&limit=6"
+      }
+    },
+    {
+      "name": "Отель",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/api/hotels/{{hotelId}}"
+      }
+    },
+    {
+      "name": "Профиль",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/api/auth/profile",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Брони",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/api/bookings",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Создать бронь",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/api/bookings",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"hotel\": \"{{hotelId}}\",\n  \"room\": \"Стандарт\",\n  \"checkIn\": \"2027-01-10\",\n  \"checkOut\": \"2027-01-13\",\n  \"guests\": 2\n}"
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Отменить бронь",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": "{{base}}/api/bookings/{{bookingId}}/cancel",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Статистика",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/api/admin/stats",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
