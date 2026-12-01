@@ -1,0 +1,55 @@
+{
+  "executedAt": "2026-12-01T10:30:18.409Z",
+  "frontend": "https://sapar-hotel-booking.vercel.app",
+  "backend": "https://sapar-hotel-booking.onrender.com",
+  "results": [
+    {
+      "name": "Vercel health reports Atlas connected",
+      "status": "passed"
+    },
+    {
+      "name": "Render health reports Atlas connected",
+      "status": "passed"
+    },
+    {
+      "name": "Cloud catalog contains eight hotels",
+      "status": "passed"
+    },
+    {
+      "name": "Filters sorting and pagination work through Vercel",
+      "status": "passed"
+    },
+    {
+      "name": "Protected bookings reject missing JWT with 401",
+      "status": "passed"
+    },
+    {
+      "name": "Guest login returns JWT",
+      "status": "passed"
+    },
+    {
+      "name": "Authenticated profile excludes password hash",
+      "status": "passed"
+    },
+    {
+      "name": "Guest hotel creation is forbidden with 403",
+      "status": "passed"
+    },
+    {
+      "name": "Past booking dates rejected with 400",
+      "status": "passed"
+    },
+    {
+      "name": "Cloud booking is created with server price",
+      "status": "passed"
+    },
+    {
+      "name": "Booking persists in authenticated history",
+      "status": "passed"
+    },
+    {
+      "name": "Cancellation is persisted in Atlas",
+      "status": "passed"
+    }
+  ]
+}

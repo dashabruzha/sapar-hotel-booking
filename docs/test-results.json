@@ -1,0 +1,125 @@
+{
+  "executedAt": "2026-12-01T10:22:05.783Z",
+  "results": [
+    {
+      "name": "Health check and MongoDB connection",
+      "status": "passed",
+      "ms": 29.35
+    },
+    {
+      "name": "Registration returns JWT and excludes password hash",
+      "status": "passed",
+      "ms": 277.94
+    },
+    {
+      "name": "Registration ignores requested admin role",
+      "status": "passed",
+      "ms": 244.38
+    },
+    {
+      "name": "Duplicate email returns 409",
+      "status": "passed",
+      "ms": 4.18
+    },
+    {
+      "name": "Invalid login returns 401",
+      "status": "passed",
+      "ms": 244.78
+    },
+    {
+      "name": "Admin login and authenticated profile",
+      "status": "passed",
+      "ms": 68.34
+    },
+    {
+      "name": "Protected route rejects missing and modified JWT",
+      "status": "passed",
+      "ms": 3.56
+    },
+    {
+      "name": "Guest cannot create hotel 403",
+      "status": "passed",
+      "ms": 3.54
+    },
+    {
+      "name": "City price sort and pagination filters",
+      "status": "passed",
+      "ms": 9.85
+    },
+    {
+      "name": "Pagination rejects negative limits and invalid ids",
+      "status": "passed",
+      "ms": 5.8
+    },
+    {
+      "name": "Admin creates a hotel 201",
+      "status": "passed",
+      "ms": 9.67
+    },
+    {
+      "name": "Hotel validation rejects invalid price 400",
+      "status": "passed",
+      "ms": 6.75
+    },
+    {
+      "name": "Admin updates hotel and invalidates cache",
+      "status": "passed",
+      "ms": 22.03
+    },
+    {
+      "name": "Booking calculates trusted price on server",
+      "status": "passed",
+      "ms": 9.09
+    },
+    {
+      "name": "Overlapping booking and occupied hotel are rejected",
+      "status": "passed",
+      "ms": 14.19
+    },
+    {
+      "name": "Capacity and past date validation",
+      "status": "passed",
+      "ms": 9.57
+    },
+    {
+      "name": "Bookings are private and foreign cancellation is denied",
+      "status": "passed",
+      "ms": 8.03
+    },
+    {
+      "name": "Active booking blocks hotel update and delete",
+      "status": "passed",
+      "ms": 8.78
+    },
+    {
+      "name": "Cancellation releases inventory and allows new booking",
+      "status": "passed",
+      "ms": 11.56
+    },
+    {
+      "name": "Concurrent requests cannot oversell the last room",
+      "status": "passed",
+      "ms": 17.84
+    },
+    {
+      "name": "Admin CRUD deletes a hotel with no active booking",
+      "status": "passed",
+      "ms": 12.8
+    },
+    {
+      "name": "Compression security headers and cache work",
+      "status": "passed",
+      "ms": 9.41
+    },
+    {
+      "name": "Indexes and aggregate statistics exist",
+      "status": "passed",
+      "ms": 6.3
+    },
+    {
+      "name": "Unknown route returns 404",
+      "status": "passed",
+      "ms": 2.4
+    }
+  ]
+}
