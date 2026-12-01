@@ -1,0 +1,14 @@
+const express=require('express'),helmet=require('helmet'),cors=require('cors'),compression=require('compression'),morgan=require('morgan'),rateLimit=require('express-rate-limit'),mongoose=require('mongoose');
+const path=require('node:path');const app=express();
+app.disable('x-powered-by');
+if(process.env.NODE_ENV==='production')app.set('trust proxy',1);
+app.use(helmet({contentSecurityPolicy:{directives:{defaultSrc:["'self'"],scriptSrc:["'self'","'unsafe-eval'"],styleSrc:["'self'","'unsafe-inline'"],imgSrc:["'self'","data:"],upgradeInsecureRequests:null}}}));
+app.use(cors({origin:process.env.CLIENT_ORIGIN||'http://localhost:3000'}));app.use(compression());app.use(morgan('dev'));app.use(express.json({limit:'32kb'}));
+app.get('/health',(req,res)=>res.status(mongoose.connection.readyState===1?200:503).json({status:mongoose.connection.readyState===1?'ok':'unavailable',database:mongoose.connection.readyState===1?'connected':'disconnected',service:'Sapar API',uptime:Math.round(process.uptime())}));
+app.get('/student',(req,res)=>res.json({name:'Бружа Дарья',group:'ИИ-402',topic:'Бронирование отелей'}));
+app.get('/about',(req,res)=>res.json({project:'Sapar',stack:['Node.js','Express','MongoDB','Mongoose','Vue 3']}));
+app.use('/api',rateLimit({windowMs:60000,limit:300,message:{error:'Слишком много запросов'}}),require('./src/routes'));
+app.use(express.static(path.join(__dirname,'dist')));
+app.use((req,res)=>res.status(404).json({error:'Страница не найдена'}));
+app.use((err,req,res,next)=>{console.error(err.message);const status=err.status||(err.code===11000?409:err.name==='ValidationError'||err.name==='CastError'?400:500);res.status(status).json({error:status===500?'Внутренняя ошибка сервера':err.code===11000?'Запись уже существует':err.message});});
+module.exports=app;

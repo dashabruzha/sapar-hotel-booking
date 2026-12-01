@@ -1,0 +1,4 @@
+require('dotenv').config({quiet:true});const crypto=require('node:crypto');
+if(!process.env.JWT_SECRET){if(process.env.NODE_ENV==='production')throw Error('Set JWT_SECRET');process.env.JWT_SECRET=crypto.randomBytes(48).toString('hex');console.log('Локальный JWT-секрет создан на время работы сервера');}
+const {connectDB,closeDB}=require('./src/db');
+(async()=>{await connectDB();await require('./src/seed')();const app=require('./app');const port=Number(process.env.PORT)||3000;const server=app.listen(port,()=>console.log(`Sapar: http://localhost:${port}\nВыполнила: Бружа Дарья, ИИ-402`));let closing=false;const stop=()=>{if(closing)return;closing=true;server.close(async()=>{await closeDB();process.exit(0);});setTimeout(()=>process.exit(1),10000).unref();};process.on('SIGINT',stop);process.on('SIGTERM',stop);})().catch(e=>{console.error(e);process.exit(1);});
