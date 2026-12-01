@@ -1,0 +1,7 @@
+const {Hotel,Booking}=require('../models');const service=require('../services/hotelsService');const {withLock}=require('../services/bookingsService');const {invalidate}=require('../middlewares/cache');
+exports.list=async(req,res)=>res.json(await service.list(req.query));
+exports.get=async(req,res)=>{const h=await Hotel.findById(req.params.id).lean();if(!h)return res.status(404).json({error:'Отель не найден'});res.json(h);};
+const fields=b=>Object.fromEntries(['name','city','address','price','rating','stars','description','image','tags','rooms'].map(k=>[k,b[k]]));
+exports.create=async(req,res)=>{const h=await Hotel.create(fields(req.body));invalidate();res.status(201).json(h);};
+exports.update=async(req,res)=>withLock(req.params.id,async()=>{if(await Booking.exists({hotel:req.params.id,status:'confirmed'}))return res.status(409).json({error:'Сначала отмените активные бронирования этого отеля'});const h=await Hotel.findByIdAndUpdate(req.params.id,fields(req.body),{new:true,runValidators:true});if(!h)return res.status(404).json({error:'Отель не найден'});invalidate();res.json(h);});
+exports.remove=async(req,res)=>withLock(req.params.id,async()=>{if(await Booking.exists({hotel:req.params.id,status:'confirmed'}))return res.status(409).json({error:'Нельзя удалить отель с активными бронированиями'});const h=await Hotel.findByIdAndDelete(req.params.id);if(!h)return res.status(404).json({error:'Отель не найден'});invalidate();res.status(204).end();});
