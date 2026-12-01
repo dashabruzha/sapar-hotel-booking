@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const mongoose=require('mongoose'),bcrypt=require('bcryptjs');
 const {MongoMemoryServer}=require('mongodb-memory-server-core');
 const {Hotel,User,Booking}=require('../src/models');
-const OUT=path.resolve('docs/sro3');fs.mkdirSync(OUT,{recursive:true});
+const OUT=path.resolve('docs/sro3');fs.mkdirSync(OUT,{recursive:true});fs.mkdirSync(path.resolve('.local/sro3-mongo'),{recursive:true});
 process.env.JWT_SECRET=require('node:crypto').randomBytes(48).toString('hex');
 const results=[],steps=[];let mongo,server,viewer;
 const record=(name,ok)=>{assert.ok(ok,name);results.push({name,passed:true})};
