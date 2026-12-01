@@ -1,0 +1,354 @@
+{
+  "executedAt": "2026-12-01T18:24:41.940Z",
+  "database": "sapar_sro3",
+  "uri": "mongodb://127.0.0.1:27029/sapar_sro3",
+  "api": "http://127.0.0.1:3001",
+  "results": [
+    {
+      "name": "Вход администратора",
+      "passed": true
+    },
+    {
+      "name": "Соединение Express и MongoDB",
+      "passed": true
+    },
+    {
+      "name": "CREATE: HTTP 201",
+      "passed": true
+    },
+    {
+      "name": "CREATE: документ сохранен",
+      "passed": true
+    },
+    {
+      "name": "READ: HTTP 200 и тот же ObjectId",
+      "passed": true
+    },
+    {
+      "name": "UPDATE: HTTP 200",
+      "passed": true
+    },
+    {
+      "name": "UPDATE: цена 18500 в базе",
+      "passed": true
+    },
+    {
+      "name": "Неверная цена: HTTP 400",
+      "passed": true
+    },
+    {
+      "name": "Без JWT: HTTP 401",
+      "passed": true
+    },
+    {
+      "name": "Ошибочные запросы не добавили документы",
+      "passed": true
+    },
+    {
+      "name": "DELETE: HTTP 204",
+      "passed": true
+    },
+    {
+      "name": "DELETE: повторное чтение 404",
+      "passed": true
+    },
+    {
+      "name": "DELETE: документа нет в MongoDB",
+      "passed": true
+    },
+    {
+      "name": "Число отелей восстановлено",
+      "passed": true
+    },
+    {
+      "name": "Составной индекс city и price",
+      "passed": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "connection",
+      "title": "Подключение и коллекции",
+      "request": "GET /health",
+      "response": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "database": "connected",
+          "service": "Sapar API",
+          "uptime": 5
+        }
+      },
+      "db": {
+        "database": "sapar_sro3",
+        "collections": [
+          "bookings",
+          "hotels",
+          "users"
+        ],
+        "hotelsBefore": 8,
+        "mongoose": "8.24.11",
+        "mongodb": "7.0.24"
+      }
+    },
+    {
+      "id": "create",
+      "title": "CREATE: создание отеля",
+      "request": "POST /api/hotels",
+      "input": {
+        "name": "Sapar SRO 3 1796149481877",
+        "city": "Алматы",
+        "address": "Медеуский район, ул. Горная, 128",
+        "price": 15000,
+        "rating": 9.6,
+        "stars": 5,
+        "description": "Тихий отель у подножия Заилийского Алатау. Панорамные окна, теплые деревянные интерьеры и завтрак с видом на горы. До центра города 25 минут на машине.",
+        "image": "/assets/mountain.jpg",
+        "tags": [
+          "Завтрак",
+          "Спа",
+          "Парковка",
+          "Wi-Fi"
+        ],
+        "rooms": [
+          {
+            "name": "Стандарт",
+            "capacity": 2,
+            "count": 3,
+            "multiplier": 1
+          }
+        ]
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "name": "Sapar SRO 3 1796149481877",
+          "city": "Алматы",
+          "address": "Медеуский район, ул. Горная, 128",
+          "price": 15000,
+          "rating": 9.6,
+          "stars": 5,
+          "description": "Тихий отель у подножия Заилийского Алатау. Панорамные окна, теплые деревянные интерьеры и завтрак с видом на горы. До центра города 25 минут на машине.",
+          "image": "/assets/mountain.jpg",
+          "tags": [
+            "Завтрак",
+            "Спа",
+            "Парковка",
+            "Wi-Fi"
+          ],
+          "rooms": [
+            {
+              "name": "Стандарт",
+              "capacity": 2,
+              "count": 3,
+              "multiplier": 1
+            }
+          ],
+          "_id": "6b0f10e950365575c59e7b52",
+          "createdAt": "2026-12-01T18:24:41.892Z",
+          "updatedAt": "2026-12-01T18:24:41.892Z",
+          "__v": 0
+        }
+      },
+      "db": {
+        "exists": true,
+        "count": 9
+      }
+    },
+    {
+      "id": "read",
+      "title": "READ: чтение документа",
+      "request": "GET /api/hotels/6b0f10e950365575c59e7b52",
+      "response": {
+        "status": 200,
+        "body": {
+          "_id": "6b0f10e950365575c59e7b52",
+          "name": "Sapar SRO 3 1796149481877",
+          "city": "Алматы",
+          "address": "Медеуский район, ул. Горная, 128",
+          "price": 15000,
+          "rating": 9.6,
+          "stars": 5,
+          "description": "Тихий отель у подножия Заилийского Алатау. Панорамные окна, теплые деревянные интерьеры и завтрак с видом на горы. До центра города 25 минут на машине.",
+          "image": "/assets/mountain.jpg",
+          "tags": [
+            "Завтрак",
+            "Спа",
+            "Парковка",
+            "Wi-Fi"
+          ],
+          "rooms": [
+            {
+              "name": "Стандарт",
+              "capacity": 2,
+              "count": 3,
+              "multiplier": 1
+            }
+          ],
+          "createdAt": "2026-12-01T18:24:41.892Z",
+          "updatedAt": "2026-12-01T18:24:41.892Z",
+          "__v": 0
+        }
+      },
+      "db": {
+        "sameObjectId": true
+      }
+    },
+    {
+      "id": "update",
+      "title": "UPDATE: изменение цены",
+      "request": "PUT /api/hotels/6b0f10e950365575c59e7b52",
+      "input": {
+        "price": 18500,
+        "note": "Остальные обязательные поля переданы без изменения"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "_id": "6b0f10e950365575c59e7b52",
+          "name": "Sapar SRO 3 1796149481877",
+          "city": "Алматы",
+          "address": "Медеуский район, ул. Горная, 128",
+          "price": 18500,
+          "rating": 9.6,
+          "stars": 5,
+          "description": "Тихий отель у подножия Заилийского Алатау. Панорамные окна, теплые деревянные интерьеры и завтрак с видом на горы. До центра города 25 минут на машине.",
+          "image": "/assets/mountain.jpg",
+          "tags": [
+            "Завтрак",
+            "Спа",
+            "Парковка",
+            "Wi-Fi"
+          ],
+          "rooms": [
+            {
+              "name": "Стандарт",
+              "capacity": 2,
+              "count": 3,
+              "multiplier": 1
+            }
+          ],
+          "createdAt": "2026-12-01T18:24:41.892Z",
+          "updatedAt": "2026-12-01T18:24:41.910Z",
+          "__v": 0
+        }
+      },
+      "db": {
+        "price": 18500,
+        "updatedAt": "2026-12-01T18:24:41.910Z"
+      }
+    },
+    {
+      "id": "validation",
+      "title": "Валидация и права доступа",
+      "checks": [
+        {
+          "request": "POST /api/hotels, price: -1",
+          "response": {
+            "status": 400,
+            "body": {
+              "error": "Некорректное поле price"
+            }
+          }
+        },
+        {
+          "request": "POST /api/hotels без JWT",
+          "response": {
+            "status": 401,
+            "body": {
+              "error": "Войдите в аккаунт"
+            }
+          }
+        }
+      ],
+      "db": {
+        "count": 9,
+        "expected": 9
+      }
+    },
+    {
+      "id": "delete",
+      "title": "DELETE: удаление тестового отеля",
+      "request": "DELETE /api/hotels/6b0f10e950365575c59e7b52",
+      "response": {
+        "status": 204,
+        "body": null
+      },
+      "readAfterDelete": {
+        "status": 404,
+        "body": {
+          "error": "Отель не найден"
+        }
+      },
+      "db": {
+        "exists": false,
+        "count": 8,
+        "before": 8
+      }
+    },
+    {
+      "id": "indexes",
+      "title": "Индексы и агрегация",
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          }
+        },
+        {
+          "name": "city_1_price_1",
+          "key": {
+            "city": 1,
+            "price": 1
+          }
+        },
+        {
+          "name": "name_1",
+          "key": {
+            "name": 1
+          }
+        },
+        {
+          "name": "name_text_description_text",
+          "key": {
+            "_fts": "text",
+            "_ftsx": 1
+          }
+        }
+      ],
+      "byCity": [
+        {
+          "_id": "Актау",
+          "hotels": 1,
+          "averagePrice": 51000
+        },
+        {
+          "_id": "Алматы",
+          "hotels": 2,
+          "averagePrice": 35750
+        },
+        {
+          "_id": "Астана",
+          "hotels": 2,
+          "averagePrice": 30500
+        },
+        {
+          "_id": "Боровое",
+          "hotels": 1,
+          "averagePrice": 38500
+        },
+        {
+          "_id": "Туркестан",
+          "hotels": 1,
+          "averagePrice": 25500
+        },
+        {
+          "_id": "Шымкент",
+          "hotels": 1,
+          "averagePrice": 23500
+        }
+      ]
+    }
+  ]
+}
