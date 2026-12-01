@@ -116,11 +116,22 @@ node index.js
 
 Кеш каталога действует 60 секунд, ограничен по размеру и сбрасывается после изменения отелей, создания или отмены брони. Заголовок X-Cache показывает MISS или HIT. Сжатие проверять с Accept-Encoding: gzip. Morgan журналирует и запросы из кеша, поскольку подключен до кеширующего middleware.
 
-## Развертывание сервера
+## Облачная версия, проверена 1 декабря 2026 года
 
-Конфигурации Render и Vercel подготовлены. Реальный деплой в Render, Vercel, Atlas и GitHub в этом этапе не выполнялся: нужны аккаунты владельца. Для Render достаточно одного сервиса, который раздает и API, и Vue из dist. Задать MONGODB_URI Atlas, JWT_SECRET, CLIENT_ORIGIN с адресом сервиса, NODE_ENV=production и SEED_DEMO=false. Убедиться, что Atlas разрешает соединение с сервера. Health check: /health. Первый администратор назначается в БД.
+- Сайт: https://sapar-hotel-booking.vercel.app
+- Сервер: https://sapar-hotel-booking.onrender.com
+- Проверка: https://sapar-hotel-booking.vercel.app/health
+- Закрытый репозиторий: https://github.com/dashabruzha/sapar-hotel-booking
 
-Для отдельного клиента Vercel требуется прокси `/api/:path*` и `/health` на адрес Render в `vercel.json`, а CLIENT_ORIGIN должен совпадать с адресом Vercel. В текущем файле таких правил нет, поскольку реальный адрес сервера еще не создан. Не выдавать статическую демонстрацию Sites за облачный Express API.
+Vue размещен на Vercel, Express на бесплатном Render, база sapar в бесплатном кластере MongoDB Atlas. В production демонстрационный режим выключен. После простоя первый запрос к Render может выполняться с задержкой.
+
+Render: `npm ci && npm run build`, запуск `npm run start`, health check `/health`. Переменные NODE_ENV=production, SEED_DEMO=false, CLIENT_ORIGIN=https://sapar-hotel-booking.vercel.app. MONGODB_URI и JWT_SECRET хранятся только в секретных переменных Render.
+
+Vercel: пресет Other, команда npm run build, результат dist. BACKEND_URL=https://sapar-hotel-booking.onrender.com. Правила vercel.json направляют /api и /health в api/proxy.js. Atlas разрешает исходящие диапазоны сервера, пользователь базы имеет readWrite только для sapar.
+
+Зарегистрироваться можно на сайте. Учебные локальные аккаунты в облаке отключены. Роль admin назначается только владельцем базы доверенному пользователю, публичная регистрация всегда создает guest. Отдельный облачный администратор на этом этапе не создавался, CRUD и обе роли проверены локально.
+
+Проверены 24 локальных сценария API, 6 тестов шлюза и 12 проверок облачного API. Протокол облачной проверки: docs/cloud-test-results.json. Для повторения: задать SMOKE_EMAIL и SMOKE_PASSWORD проверочного гостя и выполнить `node scripts/cloud-smoke.js`. Сценарий создает и отменяет одну учебную бронь, не очищает базу.
 
 ## Источники
 
