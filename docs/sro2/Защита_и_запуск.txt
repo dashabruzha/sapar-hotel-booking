@@ -1,0 +1,51 @@
+СРО №2. Разработка серверного приложения на Node.js и Express.js
+Выполнила: Бружа Дарья, ИИ-402
+Тема: бронирование отелей, Sapar.
+
+Фактическая проверка: Postman CLI 1.96.0, 18 запросов, 31 успешная проверка.
+Настольное окно Postman не использовалось, тестирование выполнено официальным CLI.
+Скриншоты показывают сохраненный протокол CLI в браузере.
+
+ЗАПУСК
+Из папки hotel-booking:
+npm ci
+npm run build
+node scripts/prepare-db.js
+node scripts/sro2-server.js
+Сервер API: http://127.0.0.1:3003
+Страница результатов: http://127.0.0.1:3004
+Отдельная база: sapar_sro2, порт 27030. Остановка: Ctrl+C.
+
+В другом терминале, если Postman CLI установлен:
+postman collection run docs/sro2/SRO2.postman_collection.json -e .local/sro2.postman_environment.json --reporters cli,json --reporter-json-export .local/sro2-run.json --no-report-events --no-upload-request-bodies --no-upload-response-bodies --no-upload-headers
+node scripts/sro2-sanitize.js
+Для повторного прогона остановить и запустить стенд заново, чтобы очистить кеш приложения.
+В этой работе CLI находится локально: ВЕБ/_служебные/postman/node_modules/.bin/postman.cmd.
+В Windows команда может вызываться полным путем, если postman не добавлен в PATH.
+Коллекцию также можно импортировать в Postman через Import, затем импортировать локальное окружение.
+Окружение генерируется сервером автоматически; оно содержит временный пароль и не включается в сдаваемый архив или GitHub.
+Raw-отчет .local/sro2-run.json может содержать JWT. Для сдачи использовать только docs/sro2/evidence.json.
+
+ФАЙЛЫ ДЛЯ ПОКАЗА
+server.js: запуск, соединение с БД, остановка сервера.
+app.js: middleware, служебные маршруты, статика, 404, ошибки.
+src/routes/index.js: Router, методы и URL, цепочки middleware.
+src/controllers/hotelsController.js: работа с запросом и HTTP-ответом.
+src/middlewares/auth.js: JWT и проверка роли.
+src/middlewares/validation.js: проверка параметров, query и body.
+src/middlewares/cache.js: MISS/HIT и сброс кеша.
+docs/sro2/SRO2.postman_collection.json: 18 запросов и тесты pm.test.
+
+ПЛАН ЗАЩИТЫ
+1. Назвать тему, цель и стек Node.js/Express.
+2. Показать server.js и отличие от app.js.
+3. Показать GET /student и GET /api/hotels/:id.
+4. Объяснить req.params, req.query, req.body.
+5. Показать порядок middleware и роль next().
+6. Показать Postman CLI: 18 запросов, 31 проверка, ошибок нет.
+7. Разобрать отрицательные сценарии 400, 401, 403 и 404.
+8. Открыть код в GitHub из аккаунта владельца.
+
+GitHub: https://github.com/dashabruzha/sapar-hotel-booking
+Сайт: https://sapar-hotel-booking.vercel.app
+Репозиторий закрыт. Архив содержит исходники для показа без входа в GitHub.

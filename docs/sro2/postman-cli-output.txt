@@ -1,0 +1,130 @@
+Running your collection...
+postman
+
+Sapar СРО №2. Node.js и Express. Бружа Дарья ИИ-402
+
+Root Health
+
+  GET http://127.0.0.1:3003/health [200 OK, 1011 B, 20 ms]
+  Pass  HTTP 200
+  Pass  MongoDB connected
+
+Root Student
+
+  GET http://127.0.0.1:3003/student [200 OK, 1.01 KB, 3 ms]
+  Pass  HTTP 200
+  Pass  Author and group
+
+Root About
+
+  GET http://127.0.0.1:3003/about [200 OK, 1017 B, 2 ms]
+  Pass  HTTP 200
+  Pass  Express stack
+
+Root Catalog
+
+  GET http://127.0.0.1:3003/api/hotels?city=%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B&sort=price_asc&limit=2 [200 OK, 1.82 KB, 24 ms]
+  Pass  HTTP 200
+  Pass  City, sort, pagination
+
+Root Hotel detail
+
+  GET http://127.0.0.1:3003/api/hotels/650000000000000000000001 [200 OK, 1.86 KB, 7 ms]
+  Pass  HTTP 200
+  Pass  Route parameter id
+
+Root Invalid id
+
+  GET http://127.0.0.1:3003/api/hotels/not-an-id [400 Bad Request, 1.07 KB, 4 ms]
+  Pass  HTTP 400
+
+Root Missing hotel
+
+  GET http://127.0.0.1:3003/api/hotels/650000000000000000999999 [404 Not Found, 1.04 KB, 4 ms]
+  Pass  HTTP 404
+
+Root Invalid query
+
+  GET http://127.0.0.1:3003/api/hotels?limit=-1 [400 Bad Request, 1.06 KB, 3 ms]
+  Pass  HTTP 400
+
+Root No JWT
+
+  GET http://127.0.0.1:3003/api/bookings [401 Unauthorized, 1.05 KB, 3 ms]
+  Pass  HTTP 401
+
+Root Login JSON
+
+  POST http://127.0.0.1:3003/api/auth/login [200 OK, 1.33 KB, 88 ms]
+  Pass  HTTP 200
+  Pass  JSON parsed and JWT returned
+
+Root Profile
+
+  GET http://127.0.0.1:3003/api/auth/profile [200 OK, 1.11 KB, 5 ms]
+  Pass  HTTP 200
+  Pass  Profile excludes password hash
+
+Root Guest cannot create
+
+  POST http://127.0.0.1:3003/api/hotels [403 Forbidden, 1.05 KB, 3 ms]
+  Pass  HTTP 403
+
+Root Malformed JSON
+
+  POST http://127.0.0.1:3003/api/auth/login [400 Bad Request, 1 KB, 3 ms]
+  Pass  HTTP 400
+
+Root Unknown route
+
+  GET http://127.0.0.1:3003/api/does-not-exist [404 Not Found, 1.05 KB, 4 ms]
+  Pass  HTTP 404
+
+Root Security headers
+
+  GET http://127.0.0.1:3003/health [200 OK, 1011 B, 2 ms]
+  Pass  HTTP 200
+  Pass  Helmet header
+  Pass  CORS origin
+  Pass  No X-Powered-By
+
+Root Cache first
+
+  GET http://127.0.0.1:3003/api/hotels?sort=price_asc&limit=3 [200 OK, 2.02 KB, 5 ms]
+  Pass  HTTP 200
+  Pass  Initial cache MISS
+
+Root Cache second
+
+  GET http://127.0.0.1:3003/api/hotels?sort=price_asc&limit=3 [200 OK, 2.01 KB, 3 ms]
+  Pass  HTTP 200
+  Pass  Repeated cache HIT
+
+Root Static site
+
+  GET http://127.0.0.1:3003/ [200 OK, 8.47 KB, 5 ms]
+  Pass  HTTP 200
+  Pass  HTML content
+Generating run report [json]...
+Saving run report [json]...
+Report created successfully! Saved to: E:\54564\жпт+\ВЕБ\hotel-booking\.local\sro2-run.json
+
+---------------------------------------------------------------------
+|                         |           executed |             failed |
+--------------------------+--------------------+---------------------
+|              iterations |                  1 |                  0 |
+--------------------------+--------------------+---------------------
+|                requests |                 18 |                  0 |
+--------------------------+--------------------+---------------------
+|            test-scripts |                 18 |                  0 |
+--------------------------+--------------------+---------------------
+|      prerequest-scripts |                  0 |                  0 |
+--------------------------+--------------------+---------------------
+|              assertions |                 31 |                  0 |
+---------------------------------------------------------------------
+| total run duration: 472 ms                                        |
+---------------------------------------------------------------------
+| total data received: 12.15 KB (approx)                            |
+---------------------------------------------------------------------
+| average response time: 10 ms [min: 2 ms, max: 88 ms, s.d.: 19 ms] |
+---------------------------------------------------------------------

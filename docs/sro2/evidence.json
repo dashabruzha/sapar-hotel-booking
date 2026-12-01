@@ -1,0 +1,480 @@
+{
+  "summary": {
+    "runner": "Postman CLI",
+    "executedAt": "2026-12-01T18:42:47.129Z",
+    "requests": {
+      "executed": 18,
+      "errors": 0
+    },
+    "assertions": {
+      "executed": 31,
+      "failed": 0,
+      "passed": 31,
+      "skipped": 0
+    },
+    "failures": 0,
+    "database": "sapar_sro2",
+    "api": "http://127.0.0.1:3003",
+    "node": "v24.21.0",
+    "express": "5.3.0"
+  },
+  "executions": [
+    {
+      "name": "Health",
+      "method": "GET",
+      "url": "http://127.0.0.1:3003/health",
+      "status": 200,
+      "ms": 20,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "MongoDB connected",
+          "passed": true
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Access-Control-Allow-Origin": "http://localhost:3000",
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "body": {
+        "status": "ok",
+        "database": "connected",
+        "service": "Sapar API",
+        "uptime": 35
+      }
+    },
+    {
+      "name": "Student",
+      "method": "GET",
+      "url": "http://127.0.0.1:3003/student",
+      "status": 200,
+      "ms": 3,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Author and group",
+          "passed": true
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Access-Control-Allow-Origin": "http://localhost:3000",
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "body": {
+        "name": "Бружа Дарья",
+        "group": "ИИ-402",
+        "topic": "Бронирование отелей"
+      }
+    },
+    {
+      "name": "About",
+      "method": "GET",
+      "url": "http://127.0.0.1:3003/about",
+      "status": 200,
+      "ms": 2,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Express stack",
+          "passed": true
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Access-Control-Allow-Origin": "http://localhost:3000",
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "body": {
+        "project": "Sapar",
+        "stack": [
+          "Node.js",
+          "Express",
+          "MongoDB",
+          "Mongoose",
+          "Vue 3"
+        ]
+      }
+    },
+    {
+      "name": "Catalog",
+      "method": "GET",
+      "url": "http://127.0.0.1:3003/api/hotels?city=%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B&sort=price_asc&limit=2",
+      "status": 200,
+      "ms": 24,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "City, sort, pagination",
+          "passed": true
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Access-Control-Allow-Origin": "http://localhost:3000",
+        "X-Cache": "MISS",
+        "Content-Type": "application/json; charset=utf-8",
+        "Content-Encoding": "br"
+      },
+      "body": {
+        "items": [
+          {
+            "name": "Terrace Boutique",
+            "city": "Алматы",
+            "price": 29000
+          },
+          {
+            "name": "Alatau Mountain Retreat",
+            "city": "Алматы",
+            "price": 42500
+          }
+        ],
+        "pagination": {
+          "total": 2,
+          "page": 1,
+          "limit": 2,
+          "pages": 1
+        }
+      }
+    },
+    {
+      "name": "Hotel detail",
+      "method": "GET",
+      "url": "http://127.0.0.1:3003/api/hotels/650000000000000000000001",
+      "status": 200,
+      "ms": 7,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Route parameter id",
+          "passed": true
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Access-Control-Allow-Origin": "http://localhost:3000",
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "body": {
+        "_id": "650000000000000000000001",
+        "name": "Alatau Mountain Retreat",
+        "city": "Алматы",
+        "price": 42500
+      }
+    },
+    {
+      "name": "Invalid id",
+      "method": "GET",
+      "url": "http://127.0.0.1:3003/api/hotels/not-an-id",
+      "status": 400,
+      "ms": 4,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Access-Control-Allow-Origin": "http://localhost:3000",
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "body": {
+        "error": "Некорректный идентификатор"
+      }
+    },
+    {
+      "name": "Missing hotel",
+      "method": "GET",
+      "url": "http://127.0.0.1:3003/api/hotels/650000000000000000999999",
+      "status": 404,
+      "ms": 4,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Access-Control-Allow-Origin": "http://localhost:3000",
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "body": {
+        "error": "Отель не найден"
+      }
+    },
+    {
+      "name": "Invalid query",
+      "method": "GET",
+      "url": "http://127.0.0.1:3003/api/hotels?limit=-1",
+      "status": 400,
+      "ms": 3,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Access-Control-Allow-Origin": "http://localhost:3000",
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "body": {
+        "error": "Некорректное поле limit"
+      }
+    },
+    {
+      "name": "No JWT",
+      "method": "GET",
+      "url": "http://127.0.0.1:3003/api/bookings",
+      "status": 401,
+      "ms": 3,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Access-Control-Allow-Origin": "http://localhost:3000",
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "body": {
+        "error": "Войдите в аккаунт"
+      }
+    },
+    {
+      "name": "Login JSON",
+      "method": "POST",
+      "url": "http://127.0.0.1:3003/api/auth/login",
+      "status": 200,
+      "ms": 88,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON parsed and JWT returned",
+          "passed": true
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Access-Control-Allow-Origin": "http://localhost:3000",
+        "Content-Type": "application/json; charset=utf-8"
+      }
+    },
+    {
+      "name": "Profile",
+      "method": "GET",
+      "url": "http://127.0.0.1:3003/api/auth/profile",
+      "status": 200,
+      "ms": 5,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Profile excludes password hash",
+          "passed": true
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Access-Control-Allow-Origin": "http://localhost:3000",
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "body": {
+        "_id": "6b0f1499d50eb30c2d5c4604",
+        "name": "Гость СРО 2",
+        "email": "sro2-guest@example.com",
+        "role": "guest"
+      }
+    },
+    {
+      "name": "Guest cannot create",
+      "method": "POST",
+      "url": "http://127.0.0.1:3003/api/hotels",
+      "status": 403,
+      "ms": 3,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Access-Control-Allow-Origin": "http://localhost:3000",
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "body": {
+        "error": "Недостаточно прав"
+      }
+    },
+    {
+      "name": "Malformed JSON",
+      "method": "POST",
+      "url": "http://127.0.0.1:3003/api/auth/login",
+      "status": 400,
+      "ms": 3,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Access-Control-Allow-Origin": "http://localhost:3000",
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "body": {
+        "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+      }
+    },
+    {
+      "name": "Unknown route",
+      "method": "GET",
+      "url": "http://127.0.0.1:3003/api/does-not-exist",
+      "status": 404,
+      "ms": 4,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Access-Control-Allow-Origin": "http://localhost:3000",
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "body": {
+        "error": "Страница не найдена"
+      }
+    },
+    {
+      "name": "Security headers",
+      "method": "GET",
+      "url": "http://127.0.0.1:3003/health",
+      "status": 200,
+      "ms": 2,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Helmet header",
+          "passed": true
+        },
+        {
+          "name": "CORS origin",
+          "passed": true
+        },
+        {
+          "name": "No X-Powered-By",
+          "passed": true
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Access-Control-Allow-Origin": "http://localhost:3000",
+        "Content-Type": "application/json; charset=utf-8"
+      }
+    },
+    {
+      "name": "Cache first",
+      "method": "GET",
+      "url": "http://127.0.0.1:3003/api/hotels?sort=price_asc&limit=3",
+      "status": 200,
+      "ms": 5,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Initial cache MISS",
+          "passed": true
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Access-Control-Allow-Origin": "http://localhost:3000",
+        "X-Cache": "MISS",
+        "Content-Type": "application/json; charset=utf-8",
+        "Content-Encoding": "br"
+      }
+    },
+    {
+      "name": "Cache second",
+      "method": "GET",
+      "url": "http://127.0.0.1:3003/api/hotels?sort=price_asc&limit=3",
+      "status": 200,
+      "ms": 3,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Repeated cache HIT",
+          "passed": true
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Access-Control-Allow-Origin": "http://localhost:3000",
+        "X-Cache": "HIT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Content-Encoding": "br"
+      }
+    },
+    {
+      "name": "Static site",
+      "method": "GET",
+      "url": "http://127.0.0.1:3003/",
+      "status": 200,
+      "ms": 5,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "HTML content",
+          "passed": true
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Access-Control-Allow-Origin": "http://localhost:3000",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Encoding": "br"
+      }
+    }
+  ]
+}
