@@ -1,0 +1,14 @@
+const router=require('express').Router();const rateLimit=require('express-rate-limit');const {auth,roleGuard}=require('../middlewares/auth');const v=require('../middlewares/validation');const a=require('../controllers/authController');const h=require('../controllers/hotelsController');const {cache,invalidate}=require('../middlewares/cache');const {Booking,Hotel,User}=require('../models');const service=require('../services/bookingsService');
+const authLimit=rateLimit({windowMs:15*60*1000,limit:30,message:{error:'Слишком много попыток входа. Попробуйте позже'}});
+router.post('/auth/register',authLimit,v.body('name').isString().trim().isLength({min:2,max:60}),v.body('email').isEmail().normalizeEmail(),v.body('password').isStrongPassword({minLength:8,minLowercase:1,minUppercase:1,minNumbers:1,minSymbols:0}).isLength({max:72}).withMessage('Пароль от 8 символов: строчная и заглавная буквы, цифра'),v.validate,a.register);
+router.post('/auth/login',authLimit,v.body('email').isEmail().normalizeEmail(),v.body('password').isString().isLength({min:1,max:72}),v.validate,a.login);
+router.get('/auth/profile',auth,a.profile);
+router.get('/hotels',v.list,v.validate,cache,h.list);router.get('/hotels/:id',...v.id,h.get);
+router.post('/hotels',auth,roleGuard('admin'),v.hotel,v.validate,h.create);
+router.put('/hotels/:id',auth,roleGuard('admin'),...v.id,v.hotel,v.validate,h.update);
+router.delete('/hotels/:id',auth,roleGuard('admin'),...v.id,h.remove);
+router.get('/bookings',auth,async(req,res)=>res.json(await Booking.find(req.user.role==='admin'?{}:{user:req.user._id}).sort({createdAt:-1}).lean()));
+router.post('/bookings',auth,v.body('hotel').isMongoId(),v.body('room').isString().isLength({max:60}),...v.dates,v.body('guests').isInt({min:1,max:6}),v.validate,async(req,res)=>{const b=await service.create(req.body,req.user);invalidate();res.status(201).json(b);});
+router.patch('/bookings/:id/cancel',auth,...v.id,async(req,res)=>{const filter={_id:req.params.id};if(req.user.role!=='admin')filter.user=req.user._id;const b=await Booking.findOneAndUpdate(filter,{$set:{status:'cancelled'}},{new:true});if(!b)return res.status(404).json({error:'Бронирование не найдено'});invalidate();res.json(b);});
+router.get('/admin/stats',auth,roleGuard('admin'),async(req,res)=>{const [hotels,users,bookings,byCity]=await Promise.all([Hotel.countDocuments(),User.countDocuments(),Booking.countDocuments({status:'confirmed'}),Hotel.aggregate([{$group:{_id:'$city',hotels:{$sum:1},averagePrice:{$avg:'$price'}}},{$sort:{_id:1}}])]);res.json({hotels,users,bookings,byCity});});
+module.exports=router;
